@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bluebell makes the plant room of a large home readable. Databell, our small box beside your control panel, alerts you in plain English and keeps the record in your own drive.">
+<title>Bluebell Renewable Energy: a picture of your house, that you own</title>
+<link rel="icon" type="image/png" href="assets/flower_data_on_ink.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bluebell Renewable Energy Ltd","url":"https://bluebellrenewable.co.uk","email":"hs@bluebellrenewable.co.uk","telephone":"+44 7830 181118","areaServed":"GB","founder":{"@type":"Person","name":"Harshal Sankhe","jobTitle":"Mechanical Engineer","url":"https://harshalsankhe.com"},"description":"Mechanical and electrical (M&E) building services engineering practice. Makes the plant room of a large home or shared building readable to its owner. Databell is its small read-only box fitted beside the control panel: plain-English alerts, an asset register, and records kept in the customer's own drive. Also M&E consulting for schools, care homes and healthcare estates.","knowsAbout":["building services engineering","plant rooms","heating and hot water systems","heat pumps","control panels","energy bills","condition surveys","M&E design","NEC contracts"],"identifier":[{"@type":"PropertyValue","name":"Companies House number","value":"12152017"},{"@type":"PropertyValue","name":"VAT number","value":"404264919"}],"makesOffer":[{"@type":"Offer","name":"Databell smart panel for homes with plant rooms"},{"@type":"Offer","name":"M&E consulting: defects investigation, options appraisals, compliance assessments, surveys and design review"}]}
+</script>
+<style>
+:root{
+  --ink:#141B2D; --ink2:#1D2640; --ink3:#2A3554;
+  --saffron:#F2811D; --saffron-t:#C8650C; --saffron-on:#F7933B;
+  --green:#4E7D2B; --green-on:#8DBB55;
+  --purple:#6B3FB8; --purple-on:#A98BF2;
+  --red:#D8433B; --red-on:#F2685C;
+  --text:#1F2433; --sec:#6B7285; --hair:#DADDE5; --paper:#FAF9F6;
+  --side:268px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Lato,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--paper);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--saffron);color:#fff}
+
+/* ---------- left menu ---------- */
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--ink);color:#fff;display:flex;flex-direction:column;z-index:40;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:.8rem;padding:1.4rem 1.3rem 1.2rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand img{width:46px;height:46px;flex-shrink:0}
+.brand b{display:block;font-weight:300;font-size:22px;letter-spacing:.01em;line-height:1.1}
+.brand span{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--saffron-on);margin-top:.25rem}
+.menu{padding:1rem .7rem;flex:1}
+.menu h6{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.42);font-weight:700;padding:.9rem .7rem .4rem}
+.menu a{display:flex;align-items:center;gap:.7rem;padding:.52rem .7rem;border-radius:8px;text-decoration:none;font-size:15px;color:rgba(255,255,255,.78);transition:background .15s,color .15s}
+.menu a i{width:9px;height:9px;border-radius:50%;border:1.6px solid rgba(255,255,255,.4);flex-shrink:0;transition:all .15s}
+.menu a:hover{background:rgba(255,255,255,.06);color:#fff}
+.menu a.on{background:rgba(255,255,255,.1);color:#fff}
+.menu a.on i{border-color:var(--saffron-on);background:var(--saffron-on)}
+.side-foot{padding:.9rem .9rem 1.2rem;border-top:1px solid rgba(255,255,255,.08)}
+.signin{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.62rem;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font:inherit;font-size:14.5px;cursor:pointer}
+.signin:hover{background:rgba(255,255,255,.08)}
+.side-foot .cta{margin-top:.6rem;width:100%;justify-content:center}
+.topbar{display:none}
+
+/* ---------- main ---------- */
+main{margin-left:var(--side)}
+section{padding:5rem 0;border-bottom:1px solid var(--hair)}
+.wrap{max-width:980px;margin:0 auto;padding:0 2.4rem}
+.eyebrow{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sec);font-weight:700;display:flex;align-items:center;gap:.6rem;margin-bottom:1.1rem}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--saffron)}
+.eyebrow.g::before{border-color:var(--green)} .eyebrow.p::before{border-color:var(--purple)} .eyebrow.r::before{border-color:var(--red)}
+h1{font-weight:300;font-size:clamp(34px,4.6vw,58px);line-height:1.08;letter-spacing:-.015em}
+h2{font-weight:300;font-size:clamp(27px,3.1vw,40px);line-height:1.15;letter-spacing:-.01em;color:var(--ink);max-width:21em}
+h3{font-weight:700;font-size:17px;color:var(--ink)}
+.lead{font-size:19px;color:var(--text);max-width:36em;margin-top:1.2rem}
+p+p{margin-top:.9rem}
+.sec{color:var(--sec)}
+.cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--saffron);color:#fff;text-decoration:none;font-weight:700;font-size:15.5px;padding:.78rem 1.25rem;border-radius:8px;border:0;cursor:pointer;font-family:inherit}
+.cta:hover{background:var(--saffron-t)}
+.cta.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.cta.ghost:hover{background:rgba(255,255,255,.08)}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;padding:4.2rem 0 3.4rem;border-bottom:0}
+.hero .wrap{max-width:1100px}
+.hero h1 em{font-style:normal;color:var(--saffron-on)}
+.hero .lead{color:rgba(255,255,255,.8)}
+.hero .btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.house{margin-top:2.6rem;display:grid;grid-template-columns:1fr 300px;gap:1.6rem;align-items:stretch}
+.house svg{width:100%;height:auto;display:block;background:var(--ink2);border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+.mk{cursor:pointer}
+.mk circle.b{fill:var(--ink);stroke:#fff;stroke-width:1.6;transition:all .15s}
+.mk text{fill:#fff;font:700 17px Lato,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mk:hover circle.b,.mk.on circle.b{fill:var(--saffron);stroke:var(--saffron)}
+.mk circle.h{fill:var(--saffron);opacity:.25}
+.card{background:var(--ink2);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.5rem 1.4rem;display:flex;flex-direction:column}
+.card small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--saffron-on);font-weight:700}
+.card h3{color:#fff;font-weight:300;font-size:25px;margin:.5rem 0 .7rem}
+.card p{color:rgba(255,255,255,.8);font-size:15.5px}
+.card .hint{margin-top:auto;padding-top:1.2rem;font-size:13px;color:rgba(255,255,255,.45)}
+.strip{display:flex;height:4px;margin-top:2.6rem;border-radius:2px;overflow:hidden}
+.strip i{flex:1}.strip i:nth-child(1){background:var(--saffron-on)}.strip i:nth-child(2){background:var(--green-on)}.strip i:nth-child(3){background:var(--purple-on)}.strip i:nth-child(4){background:var(--red-on)}
+
+/* lists and grids */
+.rows{margin-top:2.2rem;border-top:1.5px solid var(--ink)}
+.rows>div{display:grid;grid-template-columns:230px 1fr;gap:1.5rem;padding:1.05rem 0;border-bottom:1px solid var(--hair)}
+.rows>div>b{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;margin-top:2.4rem}
+.panelpic{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:1.2rem}
+.panelpic svg{width:100%;height:auto;display:block}
+.cap{font-size:13px;color:var(--sec);margin-top:.7rem;text-align:center}
+.flow{display:flex;align-items:stretch;gap:.5rem;margin-top:2.4rem;flex-wrap:wrap}
+.flow div{flex:1;min-width:150px;background:#fff;border:1px solid var(--hair);border-radius:10px;padding:.95rem 1rem;border-top:3px solid var(--saffron)}
+.flow div:nth-of-type(2){border-top-color:var(--green)}.flow div:nth-of-type(3){border-top-color:var(--purple)}.flow div:nth-of-type(4){border-top-color:var(--red)}
+.flow b{display:block;color:var(--ink);font-size:15.5px}.flow span{font-size:13.5px;color:var(--sec)}
+.flow em{align-self:center;font-style:normal;color:var(--sec);font-size:20px}
+.alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem;margin-top:1.6rem}
+.alert{background:#fff;border:1px solid var(--hair);border-left:3px solid var(--saffron);border-radius:10px;padding:1rem 1.1rem;font-size:15px}
+.alert b{display:block;color:var(--ink);margin-bottom:.25rem}
+.alert span{display:block;margin-top:.5rem;font-size:13px;color:var(--sec)}
+.note{margin-top:1rem;font-size:13.5px;color:var(--sec)}
+.status{margin-top:2.4rem;background:#fff;border:1px solid var(--hair);border-radius:12px;padding:1.3rem 1.4rem;border-left:3px solid var(--green)}
+.quote{font-weight:300;font-size:clamp(24px,2.6vw,33px);line-height:1.25;color:var(--ink);max-width:24em;margin-top:1.4rem}
+.invite{background:var(--ink);color:#fff}
+.invite h2{color:#fff}.invite .lead{color:rgba(255,255,255,.82)}
+.invite .eyebrow{color:rgba(255,255,255,.55)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2.2rem 0}
+.steps div{border-top:1.5px solid rgba(255,255,255,.3);padding-top:.9rem;font-size:15.5px;color:rgba(255,255,255,.85)}
+.steps b{display:block;font-weight:300;font-size:30px;color:var(--saffron-on);line-height:1;margin-bottom:.4rem}
+.founder{display:grid;grid-template-columns:270px 1fr;gap:2.6rem;margin-top:2.2rem}
+.fcard{background:var(--ink);color:#fff;border-radius:14px;padding:1.5rem 1.4rem;align-self:start}
+.fcard .n{font-weight:300;font-size:25px}.fcard .r{color:var(--saffron-on);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:.2rem 0 1rem}
+.fcard div{border-top:1px solid rgba(255,255,255,.14);padding:.75rem 0}
+.fcard div b{display:block;font-size:15px}.fcard div span{font-size:13px;color:rgba(255,255,255,.6)}
+.fcard a{display:inline-block;margin-top:.6rem;color:var(--saffron-on);font-size:14.5px}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:0 2.4rem;margin-top:2rem;border-top:1.5px solid var(--ink)}
+.grid4 div{padding:1.05rem 0;border-bottom:1px solid var(--hair)}
+.grid4 p{font-size:15.5px;color:var(--sec);margin-top:.2rem}
+footer{background:var(--ink);color:rgba(255,255,255,.7);padding:3rem 0;font-size:14.5px}
+footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+footer h4{color:#fff;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem}
+footer .legal{margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.7}
+
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:2.4rem}
+.stages div{background:#fff;border:1px solid var(--hair);border-top:3px solid var(--red);border-radius:10px;padding:1.1rem 1rem 1.2rem}
+.stages div:nth-child(2){border-top-color:var(--saffron)}.stages div:nth-child(3){border-top-color:var(--saffron-on)}.stages div:nth-child(4){border-top-color:var(--purple)}.stages div:nth-child(5){border-top-color:var(--green)}
+.stages small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sec);font-weight:700}
+.stages b{display:block;font-weight:300;font-size:34px;line-height:1.1;color:var(--ink);margin:.15rem 0 .5rem}
+.stages h3{font-size:16px;margin-bottom:.35rem}
+.stages p{font-size:14.5px;color:var(--sec);line-height:1.5}
+.stages em{display:block;margin-top:.8rem;font-style:normal;font-size:12px;color:var(--sec);border-top:1px solid var(--hair);padding-top:.5rem}
+.real{margin-top:2.2rem;background:#fff;border:1px solid var(--hair);border-radius:14px;padding:1rem}
+.real img{width:100%;height:auto;display:block;border-radius:8px}
+.real figcaption{font-size:13px;color:var(--sec);margin-top:.7rem;text-align:center}
+.years{display:flex;gap:0;margin-top:2.4rem;border-radius:12px;overflow:hidden;border:1px solid var(--hair);background:#fff}
+.years div{flex:1;padding:1.1rem 1rem;border-right:1px solid var(--hair);position:relative}
+.years div:last-child{border-right:0}
+.years small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--sec)}
+.years b{display:block;font-size:16.5px;color:var(--ink);margin:.25rem 0 .2rem}
+.years span{font-size:14px;color:var(--sec);line-height:1.45;display:block}
+.years .bad{background:var(--ink)}.years .bad b{color:#fff}.years .bad span{color:rgba(255,255,255,.8)}.years .bad small{color:var(--saffron-on)}
+.keep{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.keep span{border:1px solid var(--hair);background:#fff;border-radius:999px;padding:.3rem .8rem;font-size:14px;color:var(--sec)}
+.creds{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.4rem}
+.creds div{border-top:1.5px solid var(--ink);padding-top:.8rem}
+.creds b{display:block;font-weight:300;font-size:27px;color:var(--ink);line-height:1.15}
+.creds span{font-size:13.5px;color:var(--sec)}
+.shots{display:grid;grid-template-columns:1fr 1fr 1.78fr;grid-auto-flow:dense;gap:.8rem;margin-top:2.2rem}
+.shots figure{margin:0;position:relative;border-radius:10px;overflow:hidden;background:var(--ink)}
+.shots figure.wide{grid-column:3}
+.shots figure:not(.wide){grid-row:span 2}
+.shots img{width:100%;height:100%;object-fit:cover;display:block}
+.shots figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4rem .8rem .55rem;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(10,14,26,.8))}
+.dates>div{grid-template-columns:230px 1fr}
+.hero-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1rem}
+.hero-shots a{position:relative;display:block;border-radius:12px;overflow:hidden;height:150px;border:1px solid rgba(255,255,255,.1)}
+.hero-shots img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9}
+.hero-shots span{position:absolute;left:.7rem;bottom:.5rem;font-size:12.5px;color:#fff;text-shadow:0 1px 4px #000}
+/* sign in sheet */
+.sheet{position:fixed;inset:0;background:rgba(10,14,26,.6);display:none;align-items:center;justify-content:center;z-index:60;padding:1.2rem}
+.sheet.open{display:flex}
+.sheet>div{background:#fff;border-radius:16px;max-width:460px;width:100%;padding:2rem 1.9rem;position:relative}
+.sheet h3{font-weight:300;font-size:28px;margin-bottom:.7rem}
+.sheet p{font-size:15.5px}
+.sheet .x{position:absolute;top:.8rem;right:1rem;background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--sec)}
+.sheet .cta{margin-top:1.3rem}
+
+@media(max-width:1300px){.stages{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1180px){.house{grid-template-columns:1fr}.card .hint{padding-top:.8rem}}
+@media(max-width:900px){
+  .side{transform:translateX(-100%);transition:transform .2s;width:min(300px,86vw)}
+  body.open .side{transform:none}
+  .topbar{display:flex;position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;align-items:center;gap:.7rem;padding:.7rem 1rem}
+  .topbar img{width:32px;height:32px}.topbar b{font-weight:300;font-size:19px;flex:1}
+  .topbar button{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:7px;padding:.35rem .7rem;font:inherit;font-size:14px}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(10,14,26,.5);z-index:35}
+  body.open .scrim{display:block}
+  main{margin-left:0}
+  section{padding:3.4rem 0}.wrap{padding:0 1.25rem}
+  .two,.founder,.grid4,footer .cols{grid-template-columns:1fr}
+  .rows>div{grid-template-columns:1fr;gap:.2rem}
+  .steps{grid-template-columns:1fr 1fr}
+  .creds{grid-template-columns:1fr 1fr}
+  .shots{grid-template-columns:1fr 1fr}.shots figure.wide{grid-column:span 2}.shots figure:not(.wide){grid-row:auto}
+  .hero-shots a{height:96px}
+  .years{flex-direction:column}.years div{border-right:0;border-bottom:1px solid var(--hair)}
+  .flow em{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <img src="assets/flower_data_on_ink.png" alt="">
+  <b>Bluebell</b>
+  <button type="button" id="menuBtn" aria-label="Open menu">Menu</button>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<aside class="side" id="side">
+  <a class="brand" href="#top">
+    <img src="assets/flower_data_on_ink.png" alt="Bluebell flower">
+    <div><b>Bluebell</b><span>Renewable Energy</span></div>
+  </a>
+  <nav class="menu" id="menu">
+    <h6>Your home</h6>
+    <a href="#top"><i></i>Your house</a>
+    <a href="#stages"><i></i>Real projects</a>
+    <a href="#problem"><i></i>The plant room</a>
+    <a href="#panel"><i></i>The smart panel</a>
+    <a href="#get"><i></i>What you get</a>
+    <a href="#data"><i></i>Your data</a>
+    <h6>Larger buildings</h6>
+    <a href="#shared"><i></i>Shared plant rooms</a>
+    <a href="#commercial"><i></i>Commercial work</a>
+    <h6>Bluebell</h6>
+    <a href="#climate"><i></i>Why it matters</a>
+    <a href="#about"><i></i>Who runs Bluebell</a>
+    <a href="#cover"><i></i>Cover and credentials</a>
+    <a href="#start"><i></i>Start here</a>
+  </nav>
+  <div class="side-foot">
+    <button class="signin" type="button" data-signin>Customer sign in</button>
+    <a class="cta" href="#start">Tell us about your home</a>
+  </div>
+</aside>
+
+<main>
+
+<!-- 1. TOP -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow" style="color:rgba(255,255,255,.55)">Homes with a plant room</p>
+    <h1>A picture of your house,<br><em>that you own.</em></h1>
+    <p class="lead">Your home has a plant room. You paid for it. Nobody ever explained it. Bluebell makes it readable, in plain English, to you.</p>
+    <div class="btns">
+      <a class="cta" href="#start">Tell us about your home</a>
+      <a class="cta ghost" href="#panel">See the smart panel</a>
+    </div>
+
+    <div class="house">
+      <svg viewBox="0 0 960 540" role="img" aria-label="A large house cut open, showing energy coming in, the plant room, the control panel, the rooms and the roof">
+        <!-- sky sun -->
+        <circle cx="850" cy="80" r="26" fill="none" stroke="#F7933B" stroke-width="2"/>
+        <g stroke="#F7933B" stroke-width="1.5" stroke-dasharray="3 6" opacity=".8"><path d="M826 92 L700 150"/><path d="M830 104 L660 172"/></g>
+        <!-- ground -->
+        <path d="M20 410 H940" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+        <g stroke="rgba(255,255,255,.12)" stroke-width="1"><path d="M40 430 H200"/><path d="M60 455 H180"/><path d="M770 430 H920"/><path d="M790 455 H900"/></g>
+        <!-- house -->
+        <g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round">
+          <path d="M200 190 L480 62 L760 190"/>
+          <rect x="230" y="190" width="500" height="220"/>
+          <path d="M230 300 H730 M410 190 V410 M580 190 V410"/>
+          <rect x="230" y="410" width="250" height="100"/>
+        </g>
+        <!-- solar -->
+        <g fill="none" stroke="#F7933B" stroke-width="1.6"><path d="M540 96 L700 169 L690 180 L530 107 Z"/><path d="M580 114 L570 125 M620 132 L610 143 M660 151 L650 162"/></g>
+        <!-- windows and doors -->
+        <g fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.4">
+          <rect x="285" y="218" width="70" height="46"/><rect x="460" y="218" width="70" height="46"/><rect x="620" y="218" width="70" height="46"/>
+          <rect x="285" y="328" width="70" height="46"/><rect x="620" y="328" width="70" height="46"/><rect x="470" y="330" width="50" height="80"/>
+        </g>
+        <!-- heating in rooms -->
+        <g fill="none" stroke="#F2685C" stroke-width="1.6" opacity=".9">
+          <path d="M250 290 h14 v-8 h14 v8 h14 v-8 h14 v8 h14 v-8 h14 v8 h14 v-8 h14 v8 h14"/>
+          <path d="M600 400 h14 v-8 h14 v8 h14 v-8 h14 v8 h14 v-8 h14 v8 h14"/>
+          <path d="M600 290 h14 v-8 h14 v8 h14 v-8 h14 v8 h14 v-8 h14 v8 h14"/>
+          <path d="M250 400 h14 v-8 h14 v8 h14 v-8 h14 v8 h14 v-8 h14 v8 h14"/>
+        </g>
+        <!-- risers -->
+        <path d="M395 440 V205 M395 300 H250 M395 205 H250" fill="none" stroke="#F2685C" stroke-width="1.4" stroke-dasharray="5 5" opacity=".7"/>
+        <!-- plant room kit -->
+        <g fill="none" stroke="#fff" stroke-width="1.6">
+          <rect x="250" y="432" width="42" height="58" rx="3"/>
+          <rect x="306" y="424" width="30" height="66" rx="14"/>
+          <circle cx="362" cy="476" r="9"/><circle cx="386" cy="476" r="9"/>
+          <path d="M292 476 H306 M336 476 H353 M395 476 V440"/>
+        </g>
+        <rect x="420" y="428" width="34" height="50" rx="2" fill="none" stroke="#A98BF2" stroke-width="1.8"/>
+        <rect x="426" y="435" width="22" height="13" fill="none" stroke="#A98BF2" stroke-width="1.2"/>
+        <rect x="458" y="452" width="14" height="20" rx="2" fill="#F7933B"/>
+        <g fill="rgba(255,255,255,.6)" font-family="Lato,sans-serif" font-size="12">
+          <text x="250" y="504">boiler</text><text x="300" y="504">cylinder</text><text x="354" y="504">pumps</text><text x="418" y="504">panel</text>
+        </g>
+        <!-- energy in -->
+        <g fill="none" stroke-width="2">
+          <path d="M40 440 H250" stroke="#F7933B"/><path d="M40 462 H230" stroke="#A98BF2"/><path d="M40 484 H230" stroke="#8DBB55"/>
+        </g>
+        <g font-family="Lato,sans-serif" font-size="12" fill="rgba(255,255,255,.75)"><text x="40" y="434">gas</text><text x="40" y="457" dx="34">electricity</text><text x="40" y="479" dx="34">water</text></g>
+        <!-- record -->
+        <path d="M472 462 C600 470 760 440 846 352" fill="none" stroke="#8DBB55" stroke-width="1.6" stroke-dasharray="4 6"/>
+        <g fill="none" stroke="#8DBB55" stroke-width="1.8"><path d="M812 340 a18 18 0 0 1 34 -8 a15 15 0 0 1 26 8 a13 13 0 0 1 -2 26 h-54 a13 13 0 0 1 -4 -26z"/></g>
+        <text x="846" y="392" text-anchor="middle" font-family="Lato,sans-serif" font-size="12" fill="rgba(255,255,255,.75)">your own drive</text>
+
+        <!-- markers -->
+        <g class="mk on" data-k="0" tabindex="0" role="button" aria-label="Energy coming in"><circle class="h" cx="196" cy="462" r="22"/><circle class="b" cx="196" cy="462" r="14"/><text x="196" y="462">+</text></g>
+        <g class="mk" data-k="1" tabindex="0" role="button" aria-label="The plant room"><circle class="b" cx="322" cy="452" r="14"/><text x="322" y="452">+</text></g>
+        <g class="mk" data-k="2" tabindex="0" role="button" aria-label="The control panel"><circle class="b" cx="446" cy="420" r="14"/><text x="446" y="420">+</text></g>
+        <g class="mk" data-k="3" tabindex="0" role="button" aria-label="The rooms"><circle class="b" cx="655" cy="350" r="14"/><text x="655" y="350">+</text></g>
+        <g class="mk" data-k="4" tabindex="0" role="button" aria-label="The roof"><circle class="b" cx="612" cy="118" r="14"/><text x="612" y="118">+</text></g>
+        <g class="mk" data-k="5" tabindex="0" role="button" aria-label="Your record"><circle class="b" cx="846" cy="310" r="14"/><text x="846" y="310">+</text></g>
+      </svg>
+      <div class="card" aria-live="polite">
+        <small id="cN">1 of 6</small>
+        <h3 id="cT">Energy coming in</h3>
+        <p id="cP">Gas, electricity, water and sometimes solar. Several suppliers, several bills, and no single picture of where it all goes.</p>
+        <p class="hint">Press a plus on the house.</p>
+      </div>
+    </div>
+    <div class="hero-shots">
+      <a href="#stages"><img src="assets/real_pipework.jpg" alt="Real plant room pipework"><span>A real plant room we designed</span></a>
+      <a href="#stages"><img src="assets/real_control_panel.jpg" alt="Real control panel"><span>A real control panel</span></a>
+      <a href="#stages"><img src="assets/real_manifold.jpg" alt="Real underfloor heating manifolds"><span>Real underfloor heating</span></a>
+    </div>
+    <div class="strip"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- REAL PROJECT + HOW WE WORK -->
+<section id="stages">
+  <div class="wrap">
+    <p class="eyebrow r">Real projects</p>
+    <h2>This is what we actually build. <b style="font-weight:700">Real plant rooms, not stock pictures.</b></h2>
+    <p class="lead">A large private house in London. We designed the mechanical and electrical services from the first planning sketch to the installed plant room: heat pumps, underfloor heating, cooling, ventilation, rainwater harvesting, solar and the central control panel.</p>
+    <div class="shots">
+      <figure><img src="assets/real_plant_room.jpg" alt="Plant room under installation: buffer vessel, expansion vessels, pumps and copper pipework" loading="lazy"><figcaption>The plant room, under installation</figcaption></figure>
+      <figure><img src="assets/real_control_panel.jpg" alt="Motor control panel with touchscreen, run and trip lamps and selector switches" loading="lazy"><figcaption>The control panel</figcaption></figure>
+      <figure class="wide"><img src="assets/real_pipework.jpg" alt="Copper heating pipework, valves and ventilation duct at high level in the plant room" loading="lazy"><figcaption>Heating pipework and ductwork</figcaption></figure>
+      <figure class="wide"><img src="assets/real_manifold.jpg" alt="Underfloor heating manifolds with pumps and wiring centres" loading="lazy"><figcaption>Underfloor heating manifolds</figcaption></figure>
+    </div>
+    <p class="note">Our own site photographs, October 2025. Engineers are messy. Address and client withheld.</p>
+
+    <h3 style="margin-top:2.8rem">How that project moved, by date</h3>
+    <div class="rows dates">
+      <div><b>February to March 2023</b><p>First cooling proposals for planning. Scope of works and sustainability statement issued to the client.</p></div>
+      <div><b>June to October 2023</b><p>Sketches, then preliminary heating, water, ventilation and cooling drawings issued for comment.</p></div>
+      <div><b>31 October 2023</b><p><b>M&amp;E tender package issued.</b> Revised through November, value engineering in December.</p></div>
+      <div><b>22 March 2024</b><p><b>Contract issue.</b> The contractor builds from this set.</p></div>
+      <div><b>2024 to 2025</b><p>Site visits, contractor queries answered, schematics revised, control panel information agreed with the panel builder.</p></div>
+      <div><b>September to November 2025</b><p>As-installed inspections and as-installed energy calculations issued to the team.</p></div>
+    </div>
+
+    <h3 style="margin-top:2.8rem">The same five stages on every project</h3>
+    <p style="margin-top:.4rem;max-width:40em">Every stage is scoped and agreed before it starts, and ends with something issued in writing.</p>
+    <figure class="real"><img src="assets/project_workflow.jpg" alt="Bluebell project timeline in five stages: design principles and sketches, preliminary M&amp;E drawings, tender package, contract drawings, construction and snagging" loading="lazy"><figcaption>Our own project timeline, as we draw it for clients. Real sketches, a real drawing, a real plant room.</figcaption></figure>
+  </div>
+</section>
+
+<!-- 2. THE PAIN -->
+<section id="problem">
+  <div class="wrap">
+    <p class="eyebrow">The plant room</p>
+    <h2>A plant room is built when everything is right. <b style="font-weight:700">The problems start after you move in.</b></h2>
+    <p class="lead">When it is built, the consultants are there and the teams are there. Then everyone leaves. <b>Around the third year, something is not right.</b> The heating is not performing. The bills are climbing. <b>And nobody can tell you why.</b></p>
+    <div class="years">
+      <div><small>Build</small><b>Everything is right</b><span>Designers, contractors and commissioning engineers are all on site.</span></div>
+      <div><small>Handover</small><b>The keys, and a manual</b><span>A thick file nobody reads. The teams move on.</span></div>
+      <div><small>Years 1 and 2</small><b>It just works</b><span>Under warranty. Nobody looks at it.</span></div>
+      <div class="bad"><small>Year 3</small><b>Something is not right</b><span>A cold room. A noisy pump. A bill that makes no sense.</span></div>
+      <div class="bad"><small>Then</small><b>Who do you call?</b><span>Four engineers. Each one sees only their own part.</span></div>
+    </div>
+    <div class="rows">
+      <div><b>Several ways in</b><p>Energy arrives from gas, electricity, water and sometimes your own roof. <b>Each has its own meter and its own bill.</b></p></div>
+      <div><b>One room nobody explains</b><p>A large home runs on more engineering than a small office. <b>Most owners have never been walked through it.</b></p></div>
+      <div><b>Several engineers</b><p>The boiler engineer, the controls specialist, the electrician, the plumber. Each knows one part well. <b>Nobody holds the whole.</b></p></div>
+      <div><b>A bill without a reason</b><p>The bill tells you what you spent. <b>It does not tell you why, or what to do about it.</b></p></div>
+      <div><b>Gas or electricity?</b><p>Gas costs less per unit than electricity. A heat pump, air source or ground source, can still be the better answer. <b>But does it fit your existing property?</b> This is where we come in.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. THE PANEL -->
+<section id="panel">
+  <div class="wrap">
+    <p class="eyebrow p">The smart panel</p>
+    <h2>The panel on your plant room wall already knows a great deal. We let it speak.</h2>
+    <div class="two">
+      <div>
+        <p>Most large homes have a motorised control panel that runs the heating and hot water. It measures temperatures, pump states and faults all day, and tells nobody.</p>
+        <p>We fit one small box beside it. That is Databell. The box listens. It never controls. Nothing we fit can change how your plant runs, and your controls engineer stays in charge.</p>
+        <p>From that day your home reports on itself: what is running, what is struggling and what needs attention.</p>
+        <p class="sec" style="font-size:15px">Databell is Bluebell's product for homes with plant rooms. The name is the idea: your own data rings the bell.</p>
+      </div>
+      <div>
+        <div class="panelpic">
+          <svg viewBox="0 0 520 380" role="img" aria-label="Front of a control panel with the Databell box beside it">
+            <rect x="30" y="30" width="300" height="320" rx="6" fill="#EEF0F4" stroke="#141B2D" stroke-width="2"/>
+            <rect x="42" y="42" width="276" height="296" rx="3" fill="none" stroke="#DADDE5" stroke-width="1.5"/>
+            <rect x="96" y="70" width="168" height="104" rx="4" fill="#141B2D"/>
+            <g stroke="#8DBB55" stroke-width="2" fill="none"><path d="M110 150 l22 -18 l20 10 l24 -30 l22 16 l26 -22 l26 12"/></g>
+            <g fill="#A98BF2"><rect x="110" y="84" width="46" height="6" rx="3"/><rect x="110" y="96" width="28" height="6" rx="3" fill="#F7933B"/></g>
+            <g>
+              <circle cx="96" cy="216" r="11" fill="#4E7D2B"/><circle cx="138" cy="216" r="11" fill="#4E7D2B"/><circle cx="180" cy="216" r="11" fill="#F2811D"/><circle cx="222" cy="216" r="11" fill="#fff" stroke="#6B7285"/><circle cx="264" cy="216" r="11" fill="#fff" stroke="#6B7285"/>
+            </g>
+            <g font-family="Lato,sans-serif" font-size="9.5" fill="#6B7285" text-anchor="middle"><text x="96" y="242">BOILER</text><text x="138" y="242">PUMPS</text><text x="180" y="242">WATER</text><text x="222" y="242">FAULT</text><text x="264" y="242">FIRE</text></g>
+            <circle cx="120" cy="296" r="22" fill="#fff" stroke="#141B2D" stroke-width="2"/><rect x="115" y="276" width="10" height="26" rx="3" fill="#D8433B"/>
+            <g fill="none" stroke="#141B2D" stroke-width="1.6"><circle cx="200" cy="296" r="13"/><path d="M200 283 v10"/><circle cx="250" cy="296" r="13"/><path d="M250 283 v10"/></g>
+            <rect x="304" y="176" width="8" height="34" rx="2" fill="#141B2D"/>
+            <!-- cable -->
+            <path d="M330 300 C352 300 352 250 378 250" fill="none" stroke="#6B7285" stroke-width="2" stroke-dasharray="4 4"/>
+            <!-- databell box -->
+            <rect x="378" y="170" width="112" height="150" rx="8" fill="#141B2D"/>
+            <g transform="translate(434 222)" fill="none" stroke="#fff" stroke-width="2"><circle r="6" fill="#fff"/><path d="M0 -8 C-10 -26 10 -26 0 -8 M8 0 C26 -10 26 10 8 0 M0 8 C10 26 -10 26 0 8 M-8 0 C-26 10 -26 -10 -8 0"/></g>
+            <g><circle cx="434" cy="196" r="3.5" fill="#F7933B"/><circle cx="460" cy="222" r="3.5" fill="#8DBB55"/><circle cx="434" cy="248" r="3.5" fill="#A98BF2"/><circle cx="408" cy="222" r="3.5" fill="#F2685C"/></g>
+            <text x="434" y="282" text-anchor="middle" font-family="Lato,sans-serif" font-weight="300" font-size="17" fill="#fff">Databell</text>
+            <g><circle cx="414" cy="302" r="3" fill="#8DBB55"/><circle cx="426" cy="302" r="3" fill="#8DBB55"/><circle cx="438" cy="302" r="3" fill="#3a4666"/></g>
+          </svg>
+        </div>
+        <p class="cap">Your panel, and the Databell box beside it. Illustration.</p>
+      </div>
+    </div>
+    <div class="flow">
+      <div><b>Your panel</b><span>Already measuring, all day</span></div><em>&rarr;</em>
+      <div><b>The Databell box</b><span>Listens. Never controls</span></div><em>&rarr;</em>
+      <div><b>Your own drive</b><span>The record, in your name</span></div><em>&rarr;</em>
+      <div><b>Your own AI</b><span>Answers in your words</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. WHAT YOU GET -->
+<section id="get">
+  <div class="wrap">
+    <p class="eyebrow g">What you get</p>
+    <h2>Your home tells you what is wrong, and which engineer to call.</h2>
+    <div class="rows">
+      <div><b>Alerts in plain words</b><p>You hear about it before the cold shower. Each alert says what is happening, why it matters and who to ring.</p></div>
+      <div><b>Questions in your own words</b><p>"Why is the gas bill up?" "What is due a service?" Ask the AI you already use. It answers from your own records, not from a guess.</p></div>
+      <div><b>A register of everything you own</b><p>Every boiler, pump, valve and fitting. Listed once, with a photograph and where it sits in the house.</p></div>
+      <div><b>Lower bills and fewer breakdowns</b><p>Because you can finally see where the energy goes and what is wearing out.</p></div>
+    </div>
+    <h3 style="margin-top:2.6rem">We are not replacing anything you have</h3>
+    <p style="margin-top:.5rem;max-width:40em">You keep your lighting control, your home automation and your thermostats. Databell sits beside them and tells you what they do not: <b>what you are spending on utilities, how to do better, when you need a maintenance engineer, and exactly what needs repair.</b></p>
+    <div class="keep"><span>Lutron</span><span>Crestron</span><span>Heatmiser</span><span>Google Nest</span><span>your control panel</span></div>
+    <h3 style="margin-top:2.6rem">The kind of thing it tells you</h3>
+    <div class="alerts">
+      <div class="alert"><b>The boiler is starting too often.</b>It fired many more times than usual this morning. That wears it out and wastes gas.<span>Who to call: your boiler engineer</span></div>
+      <div class="alert"><b>A mixing valve is not following.</b>The controller asked the underfloor valve to move and the temperature did not change.<span>Who to call: your controls specialist</span></div>
+      <div class="alert"><b>The outside sensor looks wrong.</b>It reads far warmer than the weather. The heating is being set from a bad reading.<span>Who to call: your controls specialist</span></div>
+      <div class="alert"><b>Hot water safety trip.</b>The cylinder reached its high limit and shut off, as it is designed to.<span>Who to call: your heating engineer, today</span></div>
+    </div>
+    <p class="note">Examples from our test bench. Wording on your home will match your plant.</p>
+    <div class="status">
+      <h3>Where we are, honestly</h3>
+      <p style="margin-top:.4rem">Databell is in early testing. Our first installation is planned for the first half of 2027. We publish no savings figure until we have measured one in a real house.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. YOUR DATA -->
+<section id="data">
+  <div class="wrap">
+    <p class="eyebrow g">Your data</p>
+    <h2>We are not taking your data. It will always be your data.</h2>
+    <p class="lead">Everything Databell records sits in your own Google Drive, or your own cloud drive. You own it. You can read it. You can hand it to anyone.</p>
+    <p class="lead">If you stop liking Bluebell, another engineer can pick up the same records the next morning. We would rather earn the work each year than lock you in.</p>
+  </div>
+</section>
+
+<!-- 6. SHARED PLANT ROOMS -->
+<section id="shared">
+  <div class="wrap">
+    <p class="eyebrow p">Shared plant rooms</p>
+    <h2>One plant room. Forty flats. Who actually knows how it is doing?</h2>
+    <p class="lead">Residents' societies, managing agents, facilities teams and care homes share the same problem at a larger size. The plant is expensive, the knowledge sits with a contractor, and the bills arrive without an explanation.</p>
+    <p class="lead">Databell gives the people who pay for the plant room a plain account of it: what is installed, how it is performing and what needs doing next.</p>
+    <p class="lead">The same holds for a new commercial building. We size the heating and cooling. The plant room may hold heat interface units, chillers and heat pumps. Databell then keeps it maintainable in plain language, by your own technician.</p>
+  </div>
+</section>
+
+<!-- COMMERCIAL -->
+<section id="commercial">
+  <div class="wrap">
+    <p class="eyebrow r">Commercial work</p>
+    <h2>Bluebell also serves architects, contractors and the public sector.</h2>
+    <p class="lead">Mechanical and electrical consulting for high-end homes, primary schools, care homes and healthcare estates. Independent. Mechanically led.</p>
+    <div class="grid4">
+      <div><h3>Defects investigation</h3><p>Independent root-cause reports. Cause separated from trigger.</p></div>
+      <div><h3>Options appraisals</h3><p>Costed options, the engineering reasoning behind each, and a recommendation.</p></div>
+      <div><h3>Compliance assessments</h3><p>HTM 04-01, HSG274 Part 2, CIBSE guides, Part L.</p></div>
+      <div><h3>Surveys and M&amp;E design review</h3><p>Condition surveys, scope documents and RIBA-stage review.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. RESPONSIBILITY -->
+<section id="climate">
+  <div class="wrap">
+    <p class="eyebrow g">Why it matters</p>
+    <p class="quote">Cutting carbon starts with your own numbers, in your own home. Know what you burn. Fix what wastes.</p>
+  </div>
+</section>
+
+<!-- 9. FOUNDER -->
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow">Who runs Bluebell</p>
+    <h2>One engineer who genuinely loves homes.</h2>
+    <div class="founder">
+      <div class="fcard">
+        <p class="n">Harshal Sankhe</p>
+        <p class="r">Mechanical Engineer, Founder</p>
+        <div><b>20 years</b><span>UK building services, since 2007</span></div>
+        <div><b>MSc Cranfield</b><span>Renewable Energy Engineering, 2013</span></div>
+        <div><b>PI insured</b><span>Independent practice</span></div>
+        <div><b>Founder, hygrid Ltd</b><span>Solid-oxide fuel cell systems</span></div>
+        <a href="https://harshalsankhe.com" target="_blank" rel="noopener">More about Harshal &rarr;</a>
+      </div>
+      <div>
+        <p>I genuinely love homes. I love the physics of how heat moves through a wall, how water pressure drops through a pipe, how the sun hits a roof in February. The engineering used on police estates, on district heating networks and on fuel cell power plants is the same maths that can lower your gas bill.</p>
+        <p>I also know times are hard. Bills are real. Climate change is real. We have to do everything we can to protect what we value, lower our carbon and help our communities adapt.</p>
+        <p>Twenty years on UK sites, an MSc from Cranfield self-funded, a clean-energy company in the background. The same engineering discipline, scaled down to your plant room. With your engineers, not without them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="cover">
+  <div class="wrap">
+    <p class="eyebrow p">Cover and credentials</p>
+    <h2>A registered, insured engineering practice.</h2>
+    <div class="creds">
+      <div><b>&pound;2m</b><span>Professional indemnity, any one claim</span></div>
+      <div><b>&pound;5m</b><span>Public liability</span></div>
+      <div><b>&pound;10m</b><span>Employers' liability</span></div>
+      <div><b>NEC</b><span>Consulting on NEC construction contracts</span></div>
+    </div>
+    <p class="note">Bluebell Renewable Energy Ltd. Registered in England and Wales, Company No. 12152017. VAT No. 404264919.</p>
+  </div>
+</section>
+
+<!-- 8. THE INVITATION -->
+<section class="invite" id="start">
+  <div class="wrap">
+    <p class="eyebrow">Start here</p>
+    <h2>Don't worry about the fees. Start with your bills.</h2>
+    <div class="steps">
+      <div><b>1</b>Reach out.</div>
+      <div><b>2</b>Set the scene: your home and what is in it.</div>
+      <div><b>3</b>Share your energy bills.</div>
+      <div><b>4</b>Tell us your goals.</div>
+    </div>
+    <p class="lead">We will write back in two pages: what you have, and how to get to your goal.</p>
+    <p style="margin-top:1.8rem"><a class="cta" href="mailto:hs@bluebellrenewable.co.uk?subject=My%20home%3A%20bills%20and%20goals&body=Hi%20Harshal%2C%0A%0AAbout%20my%20home%3A%0A%0AWhat%20I%20would%20like%20to%20achieve%3A%0A%0A(I%20will%20attach%20my%20energy%20bills.)%0A">Send your bills and your goals</a></p>
+    <p style="margin-top:1rem;color:rgba(255,255,255,.6);font-size:15px">hs@bluebellrenewable.co.uk &middot; +44 7830 181118</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Bluebell Renewable Energy</h4><p>Your plant room, made readable.</p></div>
+      <div><h4>Contact</h4><p><a href="mailto:hs@bluebellrenewable.co.uk">hs@bluebellrenewable.co.uk</a><br><a href="tel:+447830181118">+44 7830 181118</a></p></div>
+      <div><h4>Founder</h4><p>Harshal Sankhe<br>Mechanical Engineer<br><a href="https://harshalsankhe.com" target="_blank" rel="noopener">harshalsankhe.com</a></p></div>
+    </div>
+    <div class="legal">
+      &copy; BLUEBELL RENEWABLE ENERGY LTD &middot; Registered at Companies House in England and Wales &middot; Company No. 12152017 &middot; VAT No. 404264919<br>
+      Professional indemnity, public liability and employers' liability insured &middot; Databell is a product of Bluebell Renewable Energy Ltd<br>
+      Associated with hygrid Ltd for hydrogen and fuel cell consulting
+    </div>
+  </div>
+</footer>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sT">
+  <div>
+    <button class="x" type="button" id="sX" aria-label="Close">&times;</button>
+    <h3 id="sT">Customer sign in</h3>
+    <p>Sign in opens with our first installations in 2027.</p>
+    <p>When it does, it is a door to your own records. They stay in your own drive. We do not hold a copy behind a login.</p>
+    <a class="cta" href="mailto:hs@bluebellrenewable.co.uk?subject=Databell%3A%20tell%20me%20when%20sign%20in%20opens">Tell me when it opens</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var cards=[
+    ["Energy coming in","Gas, electricity, water and sometimes solar. Several suppliers, several bills, and no single picture of where it all goes."],
+    ["The plant room","Boiler, hot water cylinder, pumps and valves. More engineering than a small office, in a room most owners never enter."],
+    ["The control panel","It runs everything and measures all day. The Databell box sits beside it and listens. It never controls."],
+    ["The rooms","Underfloor heating, radiators, hot water at every tap. This is what you feel. The cause is usually downstairs."],
+    ["The roof","Solar, if you have it. You see what it made and where it went."],
+    ["Your record","Everything recorded goes to your own drive. You own it. You can hand it to anyone."]
+  ];
+  var mks=document.querySelectorAll('.mk'),cN=document.getElementById('cN'),cT=document.getElementById('cT'),cP=document.getElementById('cP');
+  function show(k){
+    mks.forEach(function(m){var on=m.getAttribute('data-k')==k;m.classList.toggle('on',on);var h=m.querySelector('.h');if(h)h.remove();
+      if(on){var b=m.querySelector('.b'),c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','h');c.setAttribute('cx',b.getAttribute('cx'));c.setAttribute('cy',b.getAttribute('cy'));c.setAttribute('r',22);m.insertBefore(c,b);}});
+    cN.textContent=(+k+1)+' of '+cards.length;cT.textContent=cards[k][0];cP.textContent=cards[k][1];
+  }
+  mks.forEach(function(m){
+    m.addEventListener('click',function(){show(m.getAttribute('data-k'));});
+    m.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(m.getAttribute('data-k'));}});
+  });
+
+  var links=[].slice.call(document.querySelectorAll('#menu a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function spy(){
+    var y=window.scrollY+window.innerHeight*0.35,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
+
+  var body=document.body;
+  document.getElementById('menuBtn').addEventListener('click',function(){body.classList.toggle('open');});
+  document.getElementById('scrim').addEventListener('click',function(){body.classList.remove('open');});
+  document.getElementById('side').addEventListener('click',function(e){if(e.target.closest('a'))body.classList.remove('open');});
+
+  var sheet=document.getElementById('sheet');
+  document.querySelectorAll('[data-signin]').forEach(function(b){b.addEventListener('click',function(){body.classList.remove('open');sheet.classList.add('open');});});
+  document.getElementById('sX').addEventListener('click',function(){sheet.classList.remove('open');});
+  sheet.addEventListener('click',function(e){if(e.target===sheet)sheet.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')sheet.classList.remove('open');});
+})();
+</script>
+</body>
+</html>
